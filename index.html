@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relation Composition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <button class="guide-button">
+            מדריך למשתמש
+        </button>
+    </header>
+
+    <!-- USER GUIDE WINDOW -->
+    <div id="guide-overlay" hidden>
+        <div class="guide-panel">
+
+            <div class="guide-header">
+                <h2>מדריך למשתמש</h2>
+                <button id="close-guide">✕</button>
+            </div>
+
+            <div class="guide-controls">
+                <button id="hebrew-guide" class="active">עברית</button>
+                <button id="arabic-guide">العربية</button>
+            </div>
+
+            <div id="guide-hebrew" dir="rtl">
+                <h3>ברוכים הבאים לעולם הרכבות היחסים!</h3>
+                <p>
+                    הפלטפורמה מאפשרת לכם ללמוד, לתרגל ולהעמיק
+                    בנושא הרכבות יחסים בדרך אינטראקטיבית.
+                </p>
+
+                <h3>מסלולי הלמידה</h3>
+
+                <h4>📘 למידה</h4>
+                <p>
+                    למדו את הנושא שלב אחר שלב באמצעות סרטוני הסבר,
+                    המחשות ודוגמאות.
+                </p>
+
+                <h4>🎓 חזרה למבחן</h4>
+                <p>
+                    חזרו על החומר, צפו בדוגמאות פתורות
+                    ותרגלו שאלות לקראת המבחן.
+                </p>
+
+                <h4>🧠 מעבדת האתגרים</h4>
+                <p>
+                    פתרו אתגרים אינטראקטיביים, צברו נקודות
+                    ובחנו את היכולות שלכם.
+                </p>
+            </div>
+
+            <div id="guide-arabic" dir="rtl" hidden>
+                <h3>أهلاً بكم في عالم تركيب العلاقات!</h3>
+                <p>
+                    تتيح لكم هذه المنصة تعلّم موضوع تركيب العلاقات
+                    والتدرّب عليه والتعمّق فيه بطريقة تفاعلية.
+                </p>
+
+                <h3>مسارات التعلّم</h3>
+
+                <h4>📘 التعلّم</h4>
+                <p>
+                    تعلّموا الموضوع خطوة بخطوة من خلال
+                    فيديوهات الشرح والرسوم التوضيحية والأمثلة.
+                </p>
+
+                <h4>🎓 مراجعة الامتحان</h4>
+                <p>
+                    راجعوا المادة، وشاهدوا أمثلة محلولة،
+                    وتدرّبوا على أسئلة استعداداً للامتحان.
+                </p>
+
+                <h4>🧪 مختبر التحديات</h4>
+                <p>
+                    حلّوا تحديات تفاعلية، واجمعوا النقاط،
+                    واختبروا قدراتكم.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- WELCOME SCREEN -->
+    <div id="welcome-view">
+        <main class="welcome-screen">
+
+            <div class="welcome-content">
+
+                <div class="welcome-label">
+                    DISCRETE MATHEMATICS
+                </div>
+
+                <h1>
+                    RELATION
+                    <span>COMPOSITION</span>
+                </h1>
+
+                <h2>
+                    ברוכים הבאים לעולם הרכבות היחסים
+                </h2>
+
+                <p>
+                    גלו, למדו ותרגלו את עולם הרכבות היחסים
+                    בדרך אינטראקטיבית, חווייתית ומהנה.
+                </p>
+
+                <button class="start-button">
+                    בואו נתחיל
+                    <span>←</span>
+                </button>
+
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="glow-circle"></div>
+                <div class="relation-symbol">R ∘ S</div>
+                <div class="small-symbol">A → B → C</div>
+            </div>
+
+        </main>
+
+        <footer class="welcome-footer">
+            LEARN • EXPLORE • MASTER
+        </footer>
+    </div>
+
+    <!-- LEARNING PATHS SCREEN -->
+    <section id="paths-view" class="paths-screen" hidden>
+
+        <div class="paths-heading">
+
+            <div class="welcome-label">
+                CHOOSE YOUR EXPERIENCE
+            </div>
+
+            <h2>בחרו את מסלול הלמידה שלכם</h2>
+
+            <p>
+                בחרו את הדרך המתאימה לכם והתחילו את המסע.
+            </p>
+
+        </div>
+
+        <div class="paths-container">
+
+            <article class="path-card learning-card">
+                <div class="path-icon">📘</div>
+                <h3>למידה</h3>
+                <p>
+                    למדו את הנושא שלב אחר שלב
+                    באמצעות הסברים, המחשות ודוגמאות.
+                </p>
+                <button class="path-button" data-path="learning">
+                    כניסה ללמידה
+                    <span>←</span>
+                </button>
+            </article>
+
+            <article class="path-card exam-card">
+                <div class="path-icon">🎓</div>
+                <h3>חזרה למבחן</h3>
+                <p>
+                    חזרו על החומר, למדו מדוגמאות פתורות
+                    ותרגלו שאלות לקראת המבחן.
+                </p>
+                <button class="path-button" data-path="exam">
+                    כניסה לחזרה
+                    <span>←</span>
+                </button>
+            </article>
+
+            <article class="path-card challenge-card">
+                <div class="path-icon">🧠</div>
+                <h3>מעבדת האתגרים</h3>
+                <p>
+                    התנסו באתגרים אינטראקטיביים,
+                    פתרו חידות ובחנו את היכולות שלכם.
+                </p>
+                <button class="path-button" data-path="challenges">
+                    כניסה למעבדה
+                    <span>←</span>
+                </button>
+            </article>
+
+        </div>
+
+        <button class="back-button" id="back-to-welcome">
+            חזרה למסך הראשי
+        </button>
+
+    </section>
+
+    <!-- LEARNING VIEW -->
+    <section id="learning-view" hidden>
+
+        <div class="learning-header">
+
+            <button id="exit-learning">
+                חזרה למסלולים ←
+            </button>
+
+            <div class="learning-title">
+                <span>DISCRETE MATHEMATICS</span>
+                <h2>למידה - הרכבות של יחסים</h2>
+            </div>
+
+            <button id="toggle-sidebar" aria-label="הצגת תוכן הלמידה">
+                ☰
+            </button>
+
+        </div>
+
+        <div class="learning-layout">
+
+            <!-- LESSON SIDEBAR -->
+            <aside id="lesson-sidebar">
+
+                <div class="ai-tutor-area">
+
+                    <button
+                        id="ai-tutor"
+                        class="ai-tutor-character"
+                        aria-label="המורה החכמה"
+                        title="צריכים עזרה? לחצו כאן">
+
+                        <span class="tutor-character">🤖</span>
+                        <span class="tutor-sparkle">✦</span>
+                        <span class="tutor-label">המורה החכמה</span>
+
+                    </button>
+
+                    <p class="tutor-hint">
+                        המורה החכמה כאן כדי לעזור לכם!
+                    </p>
+
+                </div>
+
+                <h3>תוכן הלמידה</h3>
+
+                <div class="lesson-part active">
+                    <span>01</span>
+                    <div>
+                        <strong>מבוא לנושא</strong>
+                        <small>חלק ראשון</small>
+                    </div>
+                </div>
+
+                <div class="lesson-part">
+                    <span>02</span>
+                    <div>
+                        <strong>הבנת הרעיון</strong>
+                        <small>חלק שני</small>
+                    </div>
+                </div>
+
+                <div class="lesson-part">
+                    <span>03</span>
+                    <div>
+                        <strong>דוגמאות פתורות</strong>
+                        <small>חלק שלישי</small>
+                    </div>
+                </div>
+
+                <div class="lesson-part">
+                    <span>04</span>
+                    <div>
+                        <strong>תרגול והבנה</strong>
+                        <small>חלק רביעי</small>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- MAIN LESSON AREA -->
+            <main class="lesson-main">
+
+                <div class="lesson-welcome">
+
+                    <div class="lesson-number">
+                        LESSON 01
+                    </div>
+
+                    <h1>ברוכים הבאים ללמידה!</h1>
+
+                    <p>
+                        כאן נלמד את נושא הרכבות היחסים
+                        שלב אחר שלב.
+                    </p>
+
+                    <!-- VIDEO AREA -->
+                    <div class="lesson-placeholder">
+
+                        <div class="video-placeholder-content">
+                            <span class="video-play-symbol">▶</span>
+                            <p>אזור הצגת הסרטון וההסבר</p>
+                        </div>
+
+                        <!-- VIDEO CONTROLS -->
+                         <div class="video-progress-wrap">
+    <span id="video-current-time" class="video-time-label">0:00</span>
+    <input id="lesson-seek-bar" type="range" min="0" max="120" value="0" step="1" aria-label="התקדמות הסרטון">
+    <span id="video-total-time" class="video-time-label">2:00</span>
+</div>
+                        <div class="video-controls-overlay"
+                             aria-label="בקרי הסרטון">
+
+                            <div class="video-transport-controls">
+
+                                <button
+                                    id="rewind-video"
+                                    class="video-control-button"
+                                    type="button"
+                                    title="5 שניות אחורה"
+                                    aria-label="5 שניות אחורה">
+                                    ↶ 5
+                                </button>
+
+                                <button
+                                    id="play-lesson"
+                                    class="video-control-button play-control-button"
+                                    type="button">
+                                    ▶ הפעלה
+                                </button>
+
+                                <button
+                                    id="forward-video"
+                                    class="video-control-button"
+                                    type="button"
+                                    title="5 שניות קדימה"
+                                    aria-label="5 שניות קדימה">
+                                    5 ↷
+                                </button>
+
+                            </div>
+
+                            <!-- VIDEO OPTIONS MENU -->
+                            <details class="video-options-menu">
+
+                                <summary
+                                    class="video-options-trigger"
+                                    aria-label="אפשרויות נוספות"
+                                    title="אפשרויות נוספות">
+
+                                    <span aria-hidden="true">⋮</span>
+
+                                </summary>
+
+                                <div class="video-options-panel">
+
+                                    <!-- PLAYBACK SPEED -->
+                                    <div class="video-option-row speed-control">
+
+                                        <label for="video-speed">
+                                            מהירות הפעלה
+                                        </label>
+
+                                        <select id="video-speed">
+                                            <option value="0.75">0.75x</option>
+                                            <option value="1" selected>1x</option>
+                                            <option value="1.25">1.25x</option>
+                                            <option value="1.5">1.5x</option>
+                                            <option value="2">2x</option>
+                                        </select>
+
+                                    </div>
+
+                                    <!-- TRANSLATION OPTION -->
+                                    <button
+                                        id="arabic-subtitles"
+                                        class="translate-option"
+                                        type="button"
+                                        aria-label="תרגום לערבית"
+                                        aria-pressed="false">
+
+                                        <svg
+                                            class="translate-icon"
+                                            viewBox="0 0 64 56"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            aria-hidden="true">
+
+                                            <!-- BLUE TRANSLATION SHEET -->
+                                            <rect
+                                                x="3"
+                                                y="4"
+                                                width="37"
+                                                height="42"
+                                                rx="6"
+                                                fill="#6FA8F5"
+                                                stroke="#B8D5FF"
+                                                stroke-width="1.2"/>
+
+                                            <!-- A ON BLUE SHEET -->
+                                            <text
+                                                x="21"
+                                                y="32"
+                                                fill="#FFFFFF"
+                                                font-size="23"
+                                                font-weight="bold"
+                                                text-anchor="middle">A</text>
+
+                                            <!-- WHITE TRANSLATION SHEET -->
+                                            <rect
+                                                x="25"
+                                                y="10"
+                                                width="36"
+                                                height="42"
+                                                rx="6"
+                                                fill="#F2F6FF"
+                                                stroke="#FFFFFF"
+                                                stroke-width="1.2"/>
+
+                                            <!-- SECOND LANGUAGE SYMBOL -->
+                                            <text
+                                                x="43"
+                                                y="38"
+                                                fill="#18345D"
+                                                font-size="22"
+                                                font-weight="bold"
+                                                text-anchor="middle">文</text>
+
+                                        </svg>
+
+                                        <span class="translate-tooltip">
+                                            תרגום לערבית
+                                        </span>
+
+                                    </button>
+
+                                </div>
+
+                            </details>
+
+                        </div>
+
+                    </div>
+
+                    <!-- LESSON NAVIGATION -->
+                    <div class="lesson-navigation">
+
+                        <button id="previous-part" type="button">
+                            החלק הקודם
+                        </button>
+
+                        <button id="next-part" type="button">
+                            החלק הבא
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         EXAM REVIEW WORLD
+    ===================================== -->
+
+    <section id="exam-view" hidden>
+
+        <header class="exam-header">
+
+            <button id="exit-exam">
+                חזרה למסלולים ←
+            </button>
+
+            <div class="exam-title">
+                <span>DISCRETE MATHEMATICS</span>
+                <h2>חזרה למבחן</h2>
+            </div>
+
+            <div class="exam-decoration">✦</div>
+
+        </header>
+
+        <main class="exam-main">
+
+            <div class="exam-welcome">
+
+                <div class="exam-label">
+                    YOUR EXAM PREPARATION
+                </div>
+
+                <h1>מוכנים להצליח במבחן?</h1>
+
+                <p>
+                    חזרו על החומר, תרגלו שאלות ובחנו את הידע שלכם.
+                </p>
+
+            </div>
+
+            <div class="exam-options">
+
+                <!-- RULES EXPLANATION CARD -->
+                <article class="exam-option-card">
+
+                    <div class="exam-option-icon">📖</div>
+
+                    <h3>הסבר הכללים</h3>
+
+                    <p>
+                        למדו את כללי הרכבת היחסים,
+                        צפו בדוגמאות פתורות ובהמחשות חזותיות.
+                    </p>
+
+                    <button class="exam-option-button"
+                            data-exam-mode="rules">
+                        מעבר להסבר ←
+                    </button>
+
+                </article>
+
+                <!-- PRACTICE QUESTIONS CARD -->
+                <article class="exam-option-card">
+
+                    <div class="exam-option-icon">📝</div>
+
+                    <h3>תרגול שאלות</h3>
+
+                    <p>
+                        תרגלו שאלות מגוונות בנושא הרכבת יחסים
+                        וקבלו משוב על התשובות שלכם.
+                    </p>
+
+                    <button class="exam-option-button"
+                            data-exam-mode="practice">
+                        התחלת תרגול ←
+                    </button>
+
+                </article>
+
+                <!-- PAST EXAMS CARD -->
+                <article class="exam-option-card">
+
+                    <div class="exam-option-icon">📚</div>
+
+                    <h3>שאלות ממבחנים</h3>
+
+                    <p>
+                        התנסו בשאלות בסגנון מבחן
+                        והכינו את עצמכם למבחן האמיתי.
+                    </p>
+
+                    <button class="exam-option-button"
+                            data-exam-mode="past">
+                        מעבר לשאלות ←
+                    </button>
+
+                </article>
+
+                <!-- HISTORY CARD -->
+                <article class="exam-option-card">
+
+                    <div class="exam-option-icon">📊</div>
+
+                    <h3>היסטוריית ניסיונות</h3>
+
+                    <p>
+                        צפו בניסיונות הקודמים שלכם,
+                        בתשובות ובהסברים.
+                    </p>
+
+                    <button class="exam-option-button"
+                            data-exam-mode="history">
+                        הצגת ההיסטוריה ←
+                    </button>
+
+                </article>
+
+            </div>
+
+            <div id="exam-content" hidden></div>
+
+        </main>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
