@@ -1,8 +1,7 @@
-
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
+<html lang="he" dir="rtl"><head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relation Composition</title>
     <link rel="stylesheet" href="style.css">
@@ -20,7 +19,7 @@
     </header>
 
     <!-- USER GUIDE WINDOW -->
-    <div id="guide-overlay" hidden>
+    <div id="guide-overlay" role="dialog" aria-modal="true" aria-label="מדריך למשתמש" hidden>
         <div class="guide-panel">
 
             <div class="guide-header">
@@ -54,14 +53,13 @@
                     ותרגלו שאלות לקראת המבחן.
                 </p>
 
-                <h4>🧠 מעבדת האתגרים</h4>
+                <h4>💻 מעבדת האתגרים</h4>
                 <p>
                     פתרו אתגרים אינטראקטיביים, צברו נקודות
                     ובחנו את היכולות שלכם.
                 </p>
-            </div>
-
-            <div id="guide-arabic" dir="rtl" hidden>
+            <h3>שימוש בפלטפורמה</h3><p>בלמידה לחצו על הפעלה, בחרו פרק, שנו מהירות והפעילו תרגום לערבית בתפריט ⋮. המורה החכמה נותנת תשובות מקומיות מוכנות מראש, ללא שירות AI מחובר.</p><p>בחזרה למבחן בחרו הסבר הכללים, תרגול שאלות, שאלות בסגנון מבחן או היסטוריית ניסיונות. התרגול מציג משוב והסבר אחרי כל תשובה.</p><p>במעבדה בחרו רמה. חברו זוגות באמצעות גרירה או לחיצה, וקבלו משוב. כל 3 שאלות אפשר להמשיך או לעבור רמה. קל ללא ניקוד; בינוני ומתקדם חולקים נקודות. בגרסת ההדגמה כל הרמות פתוחות ולדילוג ראשון אין קנס. הדירוג מדגים יריבים וירטואליים בלבד; ההתקדמות נשמרת בדפדפן.</p></div>
+            <div id="guide-arabic" dir="rtl" hidden="">
                 <h3>أهلاً بكم في عالم تركيب العلاقات!</h3>
                 <p>
                     تتيح لكم هذه المنصة تعلّم موضوع تركيب العلاقات
@@ -82,16 +80,14 @@
                     وتدرّبوا على أسئلة استعداداً للامتحان.
                 </p>
 
-                <h4>🧪 مختبر التحديات</h4>
+                <h4>💻 مختبر التحديات</h4>
                 <p>
                     حلّوا تحديات تفاعلية، واجمعوا النقاط،
                     واختبروا قدراتكم.
                 </p>
-            </div>
-
+            <h3>طريقة الاستخدام</h3><p>شغّل الدرس بنفسك، وتنقل بين الفصول، وغيّر السرعة، وافتح قائمة ⋮ لتفعيل الترجمة. المعلّمة تقدم إجابات محلية جاهزة وليست ذكاءً اصطناعياً متصلاً.</p><p>في مراجعة الامتحان اختر شرح القواعد، تدريب الأسئلة، أسئلة على نمط الامتحان أو سجل المحاولات. بعد كل إجابة يظهر التصحيح والشرح.</p><p>في المختبر اختر مستوى، واربط الأزواج بالنقر أو السحب. بعد ثلاث أسئلة يمكنك الاستمرار أو الانتقال. السهل بلا نقاط، والمتوسط والمتقدم يشتركان برصيد واحد. جميع المستويات مفتوحة مؤقتاً، والتخطي الأول بلا خصم في هذا النموذج. المنافسون افتراضيون، والتقدم محفوظ في المتصفح فقط.</p></div>
         </div>
     </div>
-
     <!-- WELCOME SCREEN -->
     <div id="welcome-view">
         <main class="welcome-screen">
@@ -124,7 +120,7 @@
             </div>
 
             <div class="welcome-decoration">
-                <div class="glow-circle"></div>
+                <div class="glow-circle" aria-hidden="true"></div>
                 <div class="relation-symbol">R ∘ S</div>
                 <div class="small-symbol">A → B → C</div>
             </div>
@@ -137,7 +133,7 @@
     </div>
 
     <!-- LEARNING PATHS SCREEN -->
-    <section id="paths-view" class="paths-screen" hidden>
+    <section id="paths-view" class="paths-screen" hidden="">
 
         <div class="paths-heading">
 
@@ -182,7 +178,7 @@
             </article>
 
             <article class="path-card challenge-card">
-                <div class="path-icon">🧠</div>
+                <div class="path-icon">💻</div>
                 <h3>מעבדת האתגרים</h3>
                 <p>
                     התנסו באתגרים אינטראקטיביים,
@@ -203,7 +199,7 @@
     </section>
 
     <!-- LEARNING VIEW -->
-    <section id="learning-view" hidden>
+    <section id="learning-view" hidden="">
 
         <div class="learning-header">
 
@@ -229,11 +225,7 @@
 
                 <div class="ai-tutor-area">
 
-                    <button
-                        id="ai-tutor"
-                        class="ai-tutor-character"
-                        aria-label="המורה החכמה"
-                        title="צריכים עזרה? לחצו כאן">
+                    <button id="ai-tutor" class="ai-tutor-character" aria-label="המורה החכמה" title="צריכים עזרה? לחצו כאן">
 
                         <span class="tutor-character">🤖</span>
                         <span class="tutor-sparkle">✦</span>
@@ -249,37 +241,37 @@
 
                 <h3>תוכן הלמידה</h3>
 
-                <div class="lesson-part active">
+                <button type="button" data-part="0" class="lesson-part active">
                     <span>01</span>
                     <div>
                         <strong>מבוא לנושא</strong>
                         <small>חלק ראשון</small>
                     </div>
-                </div>
+                </button>
 
-                <div class="lesson-part">
+                <button type="button" data-part="1" class="lesson-part">
                     <span>02</span>
                     <div>
                         <strong>הבנת הרעיון</strong>
                         <small>חלק שני</small>
                     </div>
-                </div>
+                </button>
 
-                <div class="lesson-part">
+                <button type="button" data-part="2" class="lesson-part">
                     <span>03</span>
                     <div>
                         <strong>דוגמאות פתורות</strong>
                         <small>חלק שלישי</small>
                     </div>
-                </div>
+                </button>
 
-                <div class="lesson-part">
+                <button type="button" data-part="3" class="lesson-part">
                     <span>04</span>
                     <div>
                         <strong>תרגול והבנה</strong>
                         <small>חלק רביעי</small>
                     </div>
-                </div>
+                </button>
 
             </aside>
 
@@ -302,44 +294,25 @@
                     <!-- VIDEO AREA -->
                     <div class="lesson-placeholder">
 
-                        <div class="video-placeholder-content">
+                        <div class="video-placeholder-content" id="lesson-stage" aria-live="polite">
                             <span class="video-play-symbol">▶</span>
                             <p>אזור הצגת הסרטון וההסבר</p>
                         </div>
 
-                        <!-- VIDEO CONTROLS -->
-                         <div class="video-progress-wrap">
-    <span id="video-current-time" class="video-time-label">0:00</span>
-    <input id="lesson-seek-bar" type="range" min="0" max="120" value="0" step="1" aria-label="התקדמות הסרטון">
-    <span id="video-total-time" class="video-time-label">2:00</span>
-</div>
-                        <div class="video-controls-overlay"
-                             aria-label="בקרי הסרטון">
+                        <div id="arabic-caption" lang="ar" hidden></div><div id="lesson-timeline" class="lesson-timeline"></div><!-- VIDEO CONTROLS -->
+                        <div class="video-controls-overlay" aria-label="בקרי הסרטון">
 
                             <div class="video-transport-controls">
 
-                                <button
-                                    id="rewind-video"
-                                    class="video-control-button"
-                                    type="button"
-                                    title="5 שניות אחורה"
-                                    aria-label="5 שניות אחורה">
+                                <button id="rewind-video" class="video-control-button" type="button" title="5 שניות אחורה" aria-label="5 שניות אחורה">
                                     ↶ 5
                                 </button>
 
-                                <button
-                                    id="play-lesson"
-                                    class="video-control-button play-control-button"
-                                    type="button">
+                                <button id="play-lesson" class="video-control-button play-control-button" type="button">
                                     ▶ הפעלה
                                 </button>
 
-                                <button
-                                    id="forward-video"
-                                    class="video-control-button"
-                                    type="button"
-                                    title="5 שניות קדימה"
-                                    aria-label="5 שניות קדימה">
+                                <button id="forward-video" class="video-control-button" type="button" title="5 שניות קדימה" aria-label="5 שניות קדימה">
                                     5 ↷
                                 </button>
 
@@ -348,10 +321,7 @@
                             <!-- VIDEO OPTIONS MENU -->
                             <details class="video-options-menu">
 
-                                <summary
-                                    class="video-options-trigger"
-                                    aria-label="אפשרויות נוספות"
-                                    title="אפשרויות נוספות">
+                                <summary class="video-options-trigger" aria-label="אפשרויות נוספות" title="אפשרויות נוספות">
 
                                     <span aria-hidden="true">⋮</span>
 
@@ -368,7 +338,7 @@
 
                                         <select id="video-speed">
                                             <option value="0.75">0.75x</option>
-                                            <option value="1" selected>1x</option>
+                                            <option value="1" selected="">1x</option>
                                             <option value="1.25">1.25x</option>
                                             <option value="1.5">1.5x</option>
                                             <option value="2">2x</option>
@@ -377,67 +347,7 @@
                                     </div>
 
                                     <!-- TRANSLATION OPTION -->
-                                    <button
-                                        id="arabic-subtitles"
-                                        class="translate-option"
-                                        type="button"
-                                        aria-label="תרגום לערבית"
-                                        aria-pressed="false">
-
-                                        <svg
-                                            class="translate-icon"
-                                            viewBox="0 0 64 56"
-                                            fill="none"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            aria-hidden="true">
-
-                                            <!-- BLUE TRANSLATION SHEET -->
-                                            <rect
-                                                x="3"
-                                                y="4"
-                                                width="37"
-                                                height="42"
-                                                rx="6"
-                                                fill="#6FA8F5"
-                                                stroke="#B8D5FF"
-                                                stroke-width="1.2"/>
-
-                                            <!-- A ON BLUE SHEET -->
-                                            <text
-                                                x="21"
-                                                y="32"
-                                                fill="#FFFFFF"
-                                                font-size="23"
-                                                font-weight="bold"
-                                                text-anchor="middle">A</text>
-
-                                            <!-- WHITE TRANSLATION SHEET -->
-                                            <rect
-                                                x="25"
-                                                y="10"
-                                                width="36"
-                                                height="42"
-                                                rx="6"
-                                                fill="#F2F6FF"
-                                                stroke="#FFFFFF"
-                                                stroke-width="1.2"/>
-
-                                            <!-- SECOND LANGUAGE SYMBOL -->
-                                            <text
-                                                x="43"
-                                                y="38"
-                                                fill="#18345D"
-                                                font-size="22"
-                                                font-weight="bold"
-                                                text-anchor="middle">文</text>
-
-                                        </svg>
-
-                                        <span class="translate-tooltip">
-                                            תרגום לערבית
-                                        </span>
-
-                                    </button>
+                                    <div class="translate-row"><button id="arabic-subtitles" type="button" class="video-control-button" title="תרגום לערבית" aria-label="תרגום לערבית" aria-pressed="false"><span dir="rtl">ع · תרגום</span></button><span class="translation-mark" aria-hidden="true"><span>A</span><span>文</span></span></div>
 
                                 </div>
 
@@ -447,7 +357,7 @@
 
                     </div>
 
-                    <!-- LESSON NAVIGATION -->
+                    <p id="voice-status" hidden>קול עברי אינו מותקן בדפדפן. ההסבר מוצג בטקסט.</p><div id="review-context" hidden></div><div id="lesson-check" hidden></div><!-- LESSON NAVIGATION -->
                     <div class="lesson-navigation">
 
                         <button id="previous-part" type="button">
@@ -472,7 +382,7 @@
          EXAM REVIEW WORLD
     ===================================== -->
 
-    <section id="exam-view" hidden>
+    <section id="exam-view" hidden="">
 
         <header class="exam-header">
 
@@ -519,8 +429,7 @@
                         צפו בדוגמאות פתורות ובהמחשות חזותיות.
                     </p>
 
-                    <button class="exam-option-button"
-                            data-exam-mode="rules">
+                    <button class="exam-option-button" data-exam-mode="rules">
                         מעבר להסבר ←
                     </button>
 
@@ -538,8 +447,7 @@
                         וקבלו משוב על התשובות שלכם.
                     </p>
 
-                    <button class="exam-option-button"
-                            data-exam-mode="practice">
+                    <button class="exam-option-button" data-exam-mode="practice">
                         התחלת תרגול ←
                     </button>
 
@@ -557,8 +465,7 @@
                         והכינו את עצמכם למבחן האמיתי.
                     </p>
 
-                    <button class="exam-option-button"
-                            data-exam-mode="past">
+                    <button class="exam-option-button" data-exam-mode="past">
                         מעבר לשאלות ←
                     </button>
 
@@ -576,8 +483,7 @@
                         בתשובות ובהסברים.
                     </p>
 
-                    <button class="exam-option-button"
-                            data-exam-mode="history">
+                    <button class="exam-option-button" data-exam-mode="history">
                         הצגת ההיסטוריה ←
                     </button>
 
@@ -585,15 +491,19 @@
 
             </div>
 
-            <div id="exam-content" hidden></div>
+            <div id="exam-content" hidden=""></div>
 
         </main>
 
     </section>
 
+<section id="challenges-view" class="world lab-world" hidden>
+<header class="world-header"><button id="exit-lab" class="soft-button">✕ יציאה</button><div><span class="eyebrow">CHALLENGE LAB</span><h2>מעבדת האתגרים</h2></div><div class="header-actions"><div id="lab-score-wrap"><span id="lab-score" class="score-pill">0 נקודות</span><div id="lab-score-tip" role="note" hidden><button type="button" id="dismiss-score-tip" aria-label="סגור הסבר">×</button><strong>איך צוברים נקודות?</strong><p>בינוני: +10 בשאלה הראשונה, +5 בהמשך. מתקדם: +15 ואז +10. קל ללא נקודות.</p></div></div><button id="leaderboard-button" class="soft-button">טבלת המובילים</button></div></header>
+<main id="lab-content" class="world-content"></main><div id="lab-toast" role="status" aria-live="polite" hidden><button id="dismiss-lab-toast" type="button" aria-label="סגור הודעה">×</button><strong id="lab-toast-title"></strong><p id="lab-toast-body"></p></div></section>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="exit-dialog"><h2>האם אתם בטוחים שברצונכם לצאת מהאתגר?</h2><p>הנקודות וההתקדמות נשמרות.</p><div class="actions"><button id="confirm-stay" class="soft-button">להישאר</button><button id="confirm-exit" class="action">כן, לצאת</button></div></dialog>
+<div id="lab-opening" hidden><div id="opening-graph"></div><h1>מעבדת האתגרים</h1><button id="skip-opening" class="soft-button">דלגו ←</button></div>
 </div>
-
 <script src="script.js"></script>
-
 </body>
 </html>
